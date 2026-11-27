@@ -1,25 +1,22 @@
 <?php
 declare(strict_types=1);
 
-/**
- * ITCS333 A4 starter — implement the three pure validation functions.
- * They are unit-tested by the autograder (tests/UnitTest.php).
- */
 
+// checks that the value is not empty (spaces only counts as empty)
 function validate_required(string $v): bool
 {
-    // TODO: return true when $v is not empty after trimming
-    return false;
+    return trim($v) !== '';
 }
 
+// checks that the email looks valid
 function validate_email(string $v): bool
 {
-    // TODO: return true when $v is a valid email address
-    return false;
+    return filter_var($v, FILTER_VALIDATE_EMAIL) !== false;
 }
 
+// checks that the length is between min and max (including min and max)
 function validate_length(string $v, int $min, int $max): bool
 {
-    // TODO: return true when mb_strlen($v) is within [$min, $max]
-    return false;
+    $len = mb_strlen($v); // mb_strlen so other languages count right
+    return $len >= $min && $len <= $max;
 }
